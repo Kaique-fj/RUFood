@@ -1,5 +1,6 @@
 package org.example.Model;
 
+import org.example.Controller.Endereco;
 import org.example.Interfaces.PossuiEndereco;
 
 public class UsuarioComEndereco extends Usuario implements PossuiEndereco {
