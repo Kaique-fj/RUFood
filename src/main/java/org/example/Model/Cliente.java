@@ -1,6 +1,8 @@
 package org.example.Model;
 
-public class Cliente extends UsuarioComEndereco{
+import org.example.Interfaces.OperacoesSaldo;
+
+public class Cliente extends UsuarioComEndereco implements OperacoesSaldo {
     // attributes
     private double saldo;
 
