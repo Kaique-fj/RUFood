@@ -1,6 +1,6 @@
 package org.example.Model;
 
-public class UsuarioComEndereco {
+public class UsuarioComEndereco extends Usuario {
     // Attributes
     private Endereco endereco;
 

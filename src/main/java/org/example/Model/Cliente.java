@@ -1,6 +1,6 @@
 package org.example.Model;
 
-public class Cliente {
+public class Cliente extends UsuarioComEndereco{
     // attributes
     private double saldo;
 
