@@ -1,6 +1,8 @@
 package org.example.Model;
 
 import org.example.Interfaces.OperacoesSaldo;
+import org.example.Exceptions.SaldoInsuficienteException;
+
 
 public class Cliente extends UsuarioComEndereco implements OperacoesSaldo {
     // attributes
