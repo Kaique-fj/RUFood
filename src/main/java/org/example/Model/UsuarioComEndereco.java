@@ -1,6 +1,8 @@
 package org.example.Model;
 
-public class UsuarioComEndereco extends Usuario {
+import org.example.Interfaces.PossuiEndereco;
+
+public class UsuarioComEndereco extends Usuario implements PossuiEndereco {
     // Attributes
     private Endereco endereco;
 
