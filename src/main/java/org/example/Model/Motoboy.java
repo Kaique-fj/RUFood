@@ -1,7 +1,6 @@
 // Autor: Ian - Matricula: 202665043A
 package org.example.Model;
 
-import org.example.Model.*;
 import java.util.*;
 
 /**
