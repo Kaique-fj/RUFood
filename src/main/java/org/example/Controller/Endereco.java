@@ -13,12 +13,12 @@ public class Endereco {
     // methods
     public Endereco(String CEP, String logadouro) {
         this.CEP = CEPValido(CEP);
-        if (logadouroValido(logadouro))
-            this.logadouro = logadouro;
-        else
+        if (!logadouroValido(logadouro))
             throw new LogadouroInvalidoException(logadouro);
-        coordenada = new Coordenadas();
-        coordenada.atualizarCoordenas(this);
+
+        this.logadouro = logadouro;
+        this.coordenada = new Coordenadas();
+        this.coordenada.atualizarCoordenas(this);
     }
 
     public String getCEP() {
@@ -42,6 +42,18 @@ public class Endereco {
         return "CEP: " + getCEP() + "\nLogadouro: " + getLogadouro();
     }
 
+    @Override
+    public boolean equals(Object o){
+        if(this == o) return true; // mesma referencia de memoria
+        if(!(o instanceof Endereco that)) return false; // objeto de um tipo diferente
+        return Objects.equals(CEP, that.CEP) && Objects.equals(logadouro, that.logadouro);
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(CEP, logadouro); // gerar o hashCode levando em conta o dados internos do object
+    }
+    
     // Métodos auxiliares
     private String CEPValido(String CEP) {
         if (CEP == null)
