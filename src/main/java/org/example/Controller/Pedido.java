@@ -56,6 +56,8 @@ public class Pedido {
         return cliente;
     }
 
+    public Restaurante getRestaurante(){return restaurante;}
+
     public Endereco getEnderecoEntrega(){
         return entrega;
     }
