@@ -17,8 +17,9 @@ public class Item {
     // methods
 
     public Item(String nome, double valor, Restaurante restaurante){
-
+        this(nome, "", valor, restaurante, true, "Geral", false);
     }
+
     public Item(String nome, String descricao, double valor, Restaurante restaurante, boolean disponivel, String secao, boolean pratoDia){
         if(nome == null || nome.isBlank())
             throw new IllegalArgumentException("Nome invalido.");
