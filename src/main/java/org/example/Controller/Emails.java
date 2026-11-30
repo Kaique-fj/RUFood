@@ -20,6 +20,8 @@ public class Emails implements GerenciadorEmail {
             return false;
 
         String e = normalizar(email);
+        if(e.chars().anyMatch(Character::isWhitespace))
+            return false; // se possuir um espaço no meio
 
         // verificação do arroba
         int arroba = e.indexOf('@'); // registra o indice em que possui o @
@@ -36,6 +38,8 @@ public class Emails implements GerenciadorEmail {
 
     @Override
     public boolean emailLivre(String email) {
+        if(!emailValido(email))
+            return false;
         return !emails.contains(normalizar(email)); // verifica se o email ja esta em uso
     }
 
@@ -51,10 +55,9 @@ public class Emails implements GerenciadorEmail {
 
     @Override
     public void remover(String email) {
-        if(email == null)
+        if(email == null || email.isBlank())
             return;
         emails.remove(normalizar(email));
-
     }
 
     // metodos auxiliares
