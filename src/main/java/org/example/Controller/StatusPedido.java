@@ -1,19 +1,20 @@
 package org.example.Controller;
 
 public enum StatusPedido {
-    Aguardando_Aceite("Agaradando comfirmacao"),
-    Em_Preparo("Pedido sendo preparado"),
-    Em_Entrega("Pedido esta indo ate voce"),
-    Entregue("Pedido entregue"),
-    Recusado("Pedido recusado");
+        Aguardando_Aceite("Aguardando confirmação"),
+        Em_Preparo("Pedido sendo preparado"),
+        Em_Entrega("Pedido está indo até você"),
+        Entregue("Pedido entregue"),
+        Recusado("Pedido recusado"),
+        Cancelado("Pedido cancelado");
 
-    private final String descricao;
+        private final String descricao;
 
-    StatusPedido(String descricao){
-        this.descricao = descricao;
-    }
+        StatusPedido(String descricao) {
+            this.descricao = descricao;
+        }
 
-    public String getDescricao(){
-        return descricao;
-    }
+        public String getDescricao() {
+            return descricao;
+        }
 }
