@@ -107,6 +107,6 @@ public class Item {
         String chaveNome = nome.trim().toLowerCase();
         String chaveSecao = secao.trim().toLowerCase();
         long hash = Integer.toUnsignedLong(Objects.hash(chaveNome, chaveSecao, chaveRestaurante));
-        return (int) (hash % 10000) + 1000;
+        return (int) (hash % 9000) + 1000;
     }
 }
