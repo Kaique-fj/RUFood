@@ -46,7 +46,9 @@ public class Pedido {
             throw new IllegalArgumentException("Item indisponivel no cardapio.");
         if(qtd <= 0)
             throw new IllegalArgumentException("Quantidade deve ser maior que zero.");
-
+        if(item.getRestaurante() != restaurante)
+            throw new IllegalArgumentException("Item pertence a outro restaurante.");
+        
         itensQuantidade.merge(item, qtd, Integer::sum);
     }
 
