@@ -18,7 +18,7 @@ public abstract class Usuario implements validadorSenha{
         exibirTexto(id, "Identificacao invalida.");
         if(!senhaValida(senha))
             throw new IllegalArgumentException("Senha Invalida.");
-        if(validadorId != null && validadorId.validarIdentificador(id))
+        if(validadorId == null || !validadorId.validarIdentificador(id))
             throw new IllegalArgumentException("Identificador invalido.");
 
         this.validadorId = validadorId;
