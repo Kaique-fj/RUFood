@@ -1,8 +1,11 @@
 package org.example.Controller;
 
+import java.time.LocalDate;
 import java.util.*;
 
+import org.example.Exceptions.CupomInvalidoException;
 import org.example.Exceptions.RestauranteSemEnderecoException;
+import org.example.Interfaces.Cupom;
 import org.example.Model.Cliente;
 import org.example.Model.Restaurante;
 import org.example.Exceptions.ClienteSemEnderecoException;
@@ -15,7 +18,7 @@ public class Pedido {
     private final Map<Item, Integer> itensQuantidade;
     private final String codigoEntrega;
     private StatusPedido status;
-    private double desconto;
+    private Cupom cupom; // o desconto e calculado a partir dele
 
     // methods
     public Pedido(Cliente cliente, Restaurante restaurante){
@@ -34,7 +37,6 @@ public class Pedido {
         this.itensQuantidade = new HashMap<>();
         this.codigoEntrega = UUID.randomUUID().toString().substring(0, 6).toUpperCase();
         this.status = StatusPedido.Aguardando_Aceite;
-        this.desconto = 0.0;
     }
 
     public void adicionarItem(Item item, int qtd){
@@ -76,13 +78,33 @@ public class Pedido {
 
     public String getCodigoEntrega(){return codigoEntrega;}
 
-    public void aplicarDesconto(double desconto){
-        if(desconto < 0.0)
-            throw new IllegalArgumentException("Desconto Invalido.");
-        this.desconto = desconto;
+    public void aplicarCupom(String codigo){
+        aplicarCupom(restaurante.buscarCupom(codigo));
     }
 
-    public double getDesconto(){return desconto;}
+    public void aplicarCupom(Cupom cupom){
+        if(cupom == null)
+            throw new IllegalArgumentException("Cupom invalido.");
+        if(!cupom.valeParaRestaurante(restaurante))
+            throw new CupomInvalidoException("pertence a outro restaurante.");
+        if(!cupom.estaValido(LocalDate.now()))
+            throw new CupomInvalidoException("vencido em " + cupom.getDataValidade() + ".");
+        this.cupom = cupom;
+    }
+
+    public void removerCupom(){
+        this.cupom = null;
+    }
+
+    public Cupom getCupom(){return cupom;}
+
+    // recalculado a cada chamada: acompanha mudancas nos itens do pedido
+    public double getDesconto(){
+        double subtotal = calcularSubtotal();
+        if(cupom == null || subtotal <= 0.0)
+            return 0.0;
+        return cupom.calcularDesconto(subtotal);
+    }
 
     public int getVolume(){
         int total = 0;
@@ -112,7 +134,6 @@ public class Pedido {
     }
 
     public double valorTotal(){
-        double subtotalComDesconto = Math.max(0.0, calcularSubtotal() - desconto);
-        return subtotalComDesconto + calcularFrete();
+        return calcularSubtotal() - getDesconto() + calcularFrete();
     }
 }
