@@ -109,13 +109,13 @@ public class Restaurante extends UsuarioComEndereco implements Avaliacoes {
     public void aceitarPedido(Pedido p){
         validarPedido(p);
         if(p.getStatus() != StatusPedido.Aguardando_Aceite) throw new IllegalStateException("So pedidos aguardando o aceite podem ser aceitos.");
-        p.setStatus(StatusPedido.Em_Preparo);
+        p.avancaStatus();
     }
 
     public void recusarPedido(Pedido p){
         validarPedido(p);
         if(p.getStatus() != StatusPedido.Aguardando_Aceite) throw new IllegalStateException("So pedidos aguardando o aceite podem ser aceitos.");
-        p.setStatus(StatusPedido.Recusado);
+        p.recusaPedido();
         p.getCliente().estornar(p.valorTotal());
     }
 
