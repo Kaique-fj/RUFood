@@ -1,14 +1,12 @@
 package org.example.Controller;
 
-import java.util.Locale;
-
 public class Coordenadas {
     // attributes
     private double x;
     private double y;
 
     // methods
-    public void atualizarCoordenas(Endereco endereco){
+    public void atualizarCoordenadas(Endereco endereco){
         if(endereco == null)
             throw new IllegalArgumentException("Endereço não existe.");
         gerarCoordenadas(endereco);

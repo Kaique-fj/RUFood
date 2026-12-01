@@ -18,7 +18,7 @@ public class Endereco {
 
         this.logadouro = logadouro;
         this.coordenada = new Coordenadas();
-        this.coordenada.atualizarCoordenas(this);
+        this.coordenada.atualizarCoordenadas(this);
     }
 
     public String getCEP() {
