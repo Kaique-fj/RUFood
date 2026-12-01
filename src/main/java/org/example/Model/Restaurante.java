@@ -3,34 +3,12 @@ package org.example.Model;
 import java.util.*;
 import java.time.LocalDate;
 import org.example.Controller.*;
+import org.example.Exceptions.CupomInvalidoException;
 import org.example.Interfaces.Avaliacoes;
+import org.example.Interfaces.Cupom;
 import org.example.Validacao.ValidadorCpfCnpj;
 
 public class Restaurante extends UsuarioComEndereco implements Avaliacoes {
-    public static class Cupom{
-        private final String codigo;
-        private final double valorDesconto;
-        private final LocalDate validade;
-
-        public Cupom(String codigo, double valorDesconto, LocalDate validade){
-            if(codigo == null || codigo.isBlank())
-                throw new IllegalArgumentException("Codigo de cupom invalido.");
-            if(valorDesconto <= 0.0)
-                throw new IllegalArgumentException("Valor desconto invalido.");
-            if(validade == null)
-                throw new IllegalArgumentException("Validade invalida.");
-
-            this.codigo = codigo.trim().toUpperCase();
-            this.valorDesconto = valorDesconto;
-            this.validade = validade;
-        }
-
-        public String getCodigo(){return codigo;}
-        public double  getValorDesconto(){return valorDesconto;}
-        public LocalDate getValidade(){return validade;}
-        public boolean estaValido(){return !LocalDate.now().isAfter(validade);}
-    }
-
     // attributes
     private String tipoComida;
     private String horarioFuncionamento;
@@ -146,19 +124,26 @@ public class Restaurante extends UsuarioComEndereco implements Avaliacoes {
     }
 
     // cupons
-    public void cadastrarCupom(String codigo, double val, LocalDate validade){
-        Cupom c = new Cupom(codigo, val, validade);
-        cupons.put(c.getCodigo(), c);
+    public void cadastrarCupom(Cupom cupom){
+        if(cupom == null)
+            throw new IllegalArgumentException("Cupom invalido.");
+        if(!cupom.valeParaRestaurante(this))
+            throw new IllegalArgumentException("Cupom pertence a outro restaurante.");
+        cupons.put(cupom.getCodigo(), cupom);
     }
 
-    public double validarCupon(String codigo){
-        if(codigo == null || codigo.isBlank()) throw new IllegalArgumentException("Cupom invalido.");
+    public Cupom buscarCupom(String codigo){
+        if(codigo == null || codigo.isBlank())
+            throw new CupomInvalidoException("codigo vazio.");
 
         Cupom c = cupons.get(codigo.trim().toUpperCase());
-        if(c == null) throw new IllegalArgumentException("Cupom invalido.");
-        if(!c.estaValido()) throw new IllegalStateException("Cupom fora da validade.");
+        if(c == null)
+            throw new CupomInvalidoException("codigo inexistente neste restaurante.");
+        return c;
+    }
 
-        return c.getValorDesconto();
+    public Collection<Cupom> getCupons(){
+        return Collections.unmodifiableCollection(cupons.values());
     }
 
     // Avaliação
