@@ -16,7 +16,7 @@ public class Endereco {
         if (!logadouroValido(logadouro))
             throw new LogadouroInvalidoException(logadouro);
 
-        this.logadouro = logadouro;
+        this.logadouro = logadouro.trim();
         this.coordenada = new Coordenadas();
         this.coordenada.atualizarCoordenadas(this);
     }
