@@ -48,7 +48,6 @@ public class Pedido {
             throw new IllegalArgumentException("Quantidade deve ser maior que zero.");
         if(item.getRestaurante() != restaurante)
             throw new IllegalArgumentException("Item pertence a outro restaurante.");
-        
         itensQuantidade.merge(item, qtd, Integer::sum);
     }
 
@@ -72,10 +71,25 @@ public class Pedido {
 
     public StatusPedido getStatus(){return status;}
 
-    public void setStatus(StatusPedido status){
+    public void avancaStatus(){
         if(status == null)
-            throw new IllegalArgumentException("Status Invalido.");
-        this.status = status;
+            throw new IllegalStateException("Status do pedido invalido.");
+        if(status == StatusPedido.Entregue || status == StatusPedido.Recusado || status == StatusPedido.Cancelado)
+            throw new IllegalStateException("Status do pedido nao pode ser alterado.");
+        switch (status){
+            case Em_Entrega -> status = StatusPedido.Entregue;
+            case Em_Preparo -> status = StatusPedido.Em_Entrega;
+            case Aguardando_Aceite -> status = StatusPedido.Em_Preparo;
+            default -> throw new IllegalStateException("Pedido em estado invalido.");
+        }
+    }
+
+    public void recusaPedido(){
+        switch (status){
+            case Aguardando_Aceite -> status = StatusPedido.Recusado;
+            case Em_Preparo, Em_Entrega -> status = StatusPedido.Cancelado;
+            default -> throw new IllegalStateException("Pedido já foi concluído, recusado ou cancelado");
+        }
     }
 
     public String getCodigoEntrega(){return codigoEntrega;}
