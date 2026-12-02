@@ -34,7 +34,7 @@ public class Pedido {
         this.cliente = cliente;
         this.restaurante = restaurante;
         this.entrega = cliente.getEndereco();
-        this.itensQuantidade = new HashMap<>();
+        this.itensQuantidade = new LinkedHashMap<>();
         this.codigoEntrega = UUID.randomUUID().toString().substring(0, 6).toUpperCase();
         this.status = StatusPedido.Aguardando_Aceite;
     }
@@ -136,6 +136,6 @@ public class Pedido {
     }
 
     public double valorTotal(){
-        return calcularSubtotal() - getDesconto() + calcularFrete();
+        return Math.max(0.0, calcularSubtotal() - getDesconto()) + calcularFrete();
     }
 }
