@@ -42,7 +42,7 @@ public final class Ui {
         }
         return false;
     }
-    
+
     public static void erro(Component pai, String mensagem) {
         JOptionPane.showMessageDialog(pai, mensagem, "Atenção", JOptionPane.WARNING_MESSAGE);
     }
@@ -56,4 +56,53 @@ public final class Ui {
                 == JOptionPane.YES_OPTION;
     }
 
+    /** Modelo de tabela somente leitura. */
+    public static DefaultTableModel modelo(String... colunas) {
+        return new DefaultTableModel(colunas, 0) {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public boolean isCellEditable(int linha, int coluna) {
+                return false;
+            }
+        };
+    }
+
+    public static JTable tabela(DefaultTableModel modelo) {
+        JTable t = new JTable(modelo);
+        t.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        t.setRowHeight(24);
+        t.getTableHeader().setReorderingAllowed(false);
+        return t;
+    }
+
+    /** Painel de botões alinhados à esquerda. */
+    public static JPanel botoes(JButton... botoes) {
+        JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 6));
+        for (JButton b : botoes) {
+            p.add(b);
+        }
+        return p;
+    }
+
+    /** Painel com rótulos à esquerda e campos à direita. */
+    public static JPanel formulario(String[] rotulos, JComponent[] campos) {
+        JPanel p = new JPanel(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(3, 4, 3, 4);
+        c.anchor = GridBagConstraints.WEST;
+        for (int i = 0; i < rotulos.length; i++) {
+            c.gridy = i;
+            c.gridx = 0;
+            c.fill = GridBagConstraints.NONE;
+            c.weightx = 0;
+            p.add(new JLabel(rotulos[i]), c);
+            c.gridx = 1;
+            c.fill = GridBagConstraints.HORIZONTAL;
+            c.weightx = 1;
+            p.add(campos[i], c);
+        }
+        return p;
+    }
+    
 }
