@@ -1,6 +1,6 @@
 package org.example.Model;
 
-
+import org.example.Texto;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -24,4 +24,42 @@ public class Orcamento {
         this.distanciaKm = distanciaKm;
         this.codigoCupom = codigoCupom;
     }
+
+    public List<ItemPedido> getItens() {
+        return itens;
+    }
+
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+
+    public BigDecimal getDesconto() {
+        return desconto;
+    }
+
+    public BigDecimal getFrete() {
+        return frete;
+    }
+
+    public int getDistanciaKm() {
+        return distanciaKm;
+    }
+
+    public String getCodigoCupom() {
+        return codigoCupom;
+    }
+
+    public BigDecimal getTotal() {
+        return subtotal.subtract(desconto).add(frete);
+    }
+
+    public String resumo() {
+        return "Itens: " + Texto.moeda(subtotal)
+                + "\nDesconto: -" + Texto.moeda(desconto)
+                + "\nFrete (" + distanciaKm + " km): " + Texto.moeda(frete)
+                + "\nTOTAL: " + Texto.moeda(getTotal());
+    }
+}
+
+
 }
