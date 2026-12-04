@@ -104,5 +104,34 @@ public final class Ui {
         }
         return p;
     }
-    
+
+    /**
+     * Mostra um formulário em diálogo e só fecha quando a ação de confirmação der certo
+     * ou o usuário cancelar; em caso de erro a mensagem aparece e o formulário reabre
+     * com os dados digitados.
+     *
+     * @return true se confirmado com sucesso
+     */
+    public static boolean dialogoFormulario(Component pai, String titulo, JPanel formulario, AcaoGui aoConfirmar) {
+        while (true) {
+            int r = JOptionPane.showConfirmDialog(pai, formulario, titulo, JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.PLAIN_MESSAGE);
+            if (r != JOptionPane.OK_OPTION) {
+                return false;
+            }
+            if (tentar(pai, aoConfirmar)) {
+                return true;
+            }
+        }
+    }
+
+    /** Janela de texto com rolagem. */
+    public static void textoEmDialogo(Component pai, String titulo, String texto) {
+        JTextArea area = new JTextArea(texto, 18, 46);
+        area.setEditable(false);
+        area.setFont(new java.awt.Font(java.awt.Font.MONOSPACED, java.awt.Font.PLAIN, 12));
+        JPanel p = new JPanel(new BorderLayout());
+        p.add(new JScrollPane(area));
+        JOptionPane.showMessageDialog(pai, p, titulo, JOptionPane.PLAIN_MESSAGE);
+    }   
 }
