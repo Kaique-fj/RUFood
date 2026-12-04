@@ -11,104 +11,32 @@
  */
 package br.ufjf.rufood.modelo;
 
-import br.ufjf.rufood.contrato.Entidade;
-import br.ufjf.rufood.excecao.ValidacaoException;
-import br.ufjf.rufood.util.SenhaSegura;
-import br.ufjf.rufood.util.Validador;
-import java.io.Serializable;
+import org.example.Interfaces.validadorSenha;
+import org.example.Validacao.ValidadorCpfCnpj;
 
-/**
- * Classe abstrata que reúne o que é comum aos três perfis do sistema
- * (Cliente, Restaurante e Motoboy). O que varia entre os perfis — validação do
- * documento, quais pedidos lhe pertencem e quais aguardam ação sua — é declarado
- * como método abstrato e resolvido por polimorfismo nas subclasses.
- */
-public abstract class Usuario implements Entidade, Serializable {
-    private static final long serialVersionUID = 1L;
-
-    private int id;
+public abstract class Usuario implements validadorSenha{
+    // attributes
     private String nome;
     private String email;
-    private byte[] sal;
-    private byte[] hashSenha;
-    private String documento;
-    private Endereco endereco;
+    private String identificacao; // CPF OU CNPJ
+    private String senha;
+    private final ValidadorCpfCnpj validadorId;
 
-    /**
-     * @param documentoValidado CPF/CNPJ já validado pela subclasse
-     */
-    protected Usuario(String nome, String email, String senha, String documentoValidado, Endereco endereco)
-            throws ValidacaoException {
-        this.nome = Validador.nome("Nome", nome);
-        this.email = Validador.email(email);
-        this.sal = SenhaSegura.novoSal();
-        this.hashSenha = SenhaSegura.hash(Validador.senha(senha), sal);
-        this.documento = documentoValidado;
-        if (endereco == null) {
-            throw new ValidacaoException("O endereço é obrigatório.");
-        }
-        this.endereco = endereco;
-    }
+    // methods
+    public Usuario(String nome, String email, String id, String senha, ValidadorCpfCnpj validadorId) {
+        exibirTexto(nome, "Nome invalido.");
+        exibirTexto(email, "Email invalido.");
+        exibirTexto(id, "Identificacao invalida.");
+        if(!senhaValida(senha))
+            throw new IllegalArgumentException("Senha Invalida.");
+        if(validadorId != null && validadorId.validarIdentificador(id))
+            throw new IllegalArgumentException("Identificador invalido.");
 
-    /**
-     * Edita os dados da conta. Valida tudo antes de alterar (nada muda se houver erro).
-     * O documento é validado pela regra específica de cada perfil (CPF ou CNPJ).
-     * Senha em branco (ou nula) significa "manter a senha atual".
-     */
-    public final void editar(String nome, String email, String senha, String documento, Endereco endereco)
-            throws ValidacaoException {
-        String n = Validador.nome("Nome", nome);
-        String e = Validador.email(email);
-        boolean trocaSenha = senha != null && !senha.isEmpty();
-        byte[] novoSal = trocaSenha ? SenhaSegura.novoSal() : null;
-        byte[] novoHash = trocaSenha ? SenhaSegura.hash(Validador.senha(senha), novoSal) : null;
-        String d = validarDocumento(documento);
-        if (endereco == null) {
-            throw new ValidacaoException("O endereço é obrigatório.");
-        }
-        this.nome = n;
-        this.email = e;
-        if (trocaSenha) {
-            this.sal = novoSal;
-            this.hashSenha = novoHash;
-        }
-        this.documento = d;
-        this.endereco = endereco;
-    }
-
-    /** Valida o documento conforme o perfil (CPF para Cliente/Motoboy, CNPJ para Restaurante). */
-    protected abstract String validarDocumento(String documento) throws ValidacaoException;
-
-    /** Nome do perfil, ex.: "Cliente". */
-    public abstract String getPerfil();
-
-    /** Rótulo do documento, ex.: "CPF". */
-    public abstract String getRotuloDocumento();
-
-    /** O pedido pertence à lista de pedidos deste usuário? */
-    public abstract boolean participaDe(Pedido pedido);
-
-    /** O pedido está esperando uma ação deste usuário? */
-    public abstract boolean aguardaAcao(Pedido pedido);
-
-    /** Nome mostrado nas telas; Restaurante e Motoboy acrescentam a média de avaliações. */
-    public String getNomeExibicao() {
-        return nome;
-    }
-
-    public boolean autentica(String email, String senha) {
-        return this.email.equalsIgnoreCase(email == null ? "" : email.trim())
-                && SenhaSegura.confere(senha, sal, hashSenha);
-    }
-
-    @Override
-    public int getId() {
-        return id;
-    }
-
-    @Override
-    public void setId(int id) {
-        this.id = id;
+        this.validadorId = validadorId;
+        this.nome = nome.trim();
+        this.email = email.trim().toLowerCase();
+        this.identificacao = id.trim();
+        this.senha = senha;
     }
 
     public String getNome() {
@@ -123,7 +51,36 @@ public abstract class Usuario implements Entidade, Serializable {
         return documento;
     }
 
-    public Endereco getEndereco() {
-        return endereco;
+    public ValidadorCpfCnpj getValidadorId() {return validadorId;}
+
+    @Override
+    public boolean senhaValida(String senha) {
+        return senha!= null && !senha.isBlank() && senha.length() >= 4;
+    }
+
+    @Override
+    public boolean senhaCorreta(String senha) {
+        return senha != null && this.senha.equals(senha);
+    }
+
+    public void setNome(String nome) {
+        exibirTexto(nome, "Nome invalido.");
+        this.nome = nome.trim();
+    }
+
+    public void setSenha(String senha) {
+        if(!senhaValida(senha))
+            throw new IllegalArgumentException("Senha invalida.");
+        this.senha = senha;
+    }
+
+    public void setEmail(String email) {
+        exibirTexto(email, "Email invalido.");
+        this.email = email.trim().toLowerCase();
+    }
+
+    private static void exibirTexto(String valor, String msg) {
+        if (valor == null || valor.isBlank())
+            throw new IllegalArgumentException(msg);
     }
 }
