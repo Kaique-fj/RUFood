@@ -1,6 +1,6 @@
 package org.example.Model;
 
-import org.example.Texto;
+import org.example.Interfaces.Texto;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -62,4 +62,3 @@ public class Orcamento {
 }
 
 
-}
