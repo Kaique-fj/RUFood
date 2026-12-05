@@ -1,4 +1,4 @@
-package br.ufjf.rufood.persistencia;
+package br.ufjf.rufood.persistence;
 
 import br.ufjf.rufood.exceptions.PersistenciaException;
 import java.io.IOException;
