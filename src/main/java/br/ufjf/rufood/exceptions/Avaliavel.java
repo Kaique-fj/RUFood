@@ -2,6 +2,8 @@ package br.ufjf.rufood.exceptions;
 
 import java.util.*;
 
+import br.ufjf.rufood.model.Avaliacao;
+
 /**
  * Contrato de quem pode ser avaliado com 1 a 5 estrelas (Restaurante e Motoboy).
  * Os métodos {@code default} calculam a média a partir da lista de avaliações,
