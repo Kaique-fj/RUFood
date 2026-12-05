@@ -9,14 +9,15 @@
  *   Arthur Von-Held - 202565006AB
  *   Guilherme Chicarelli Rodrigues - 202565037AB
  */
-package br.ufjf.rufood.contrato;
-
-import java.math.BigDecimal;
+package br.ufjf.rufood.exceptions;
 
 /**
- * Estratégia de cálculo do valor do frete a partir da distância em km.
- * Permite trocar a regra de preço sem alterar o restante do sistema.
+ * Dado de entrada inválido (nome curto, CPF/CNPJ inválido, preço não positivo, campo vazio etc.).
  */
-public interface CalculadoraFrete {
-    BigDecimal calcular(int distanciaKm);
+public class ValidacaoException extends RUFoodException {
+    private static final long serialVersionUID = 1L;
+
+    public ValidacaoException(String mensagem) {
+        super(mensagem);
+    }
 }

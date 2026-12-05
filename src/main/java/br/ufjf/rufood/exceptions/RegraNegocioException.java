@@ -9,14 +9,15 @@
  *   Arthur Von-Held - 202565006AB
  *   Guilherme Chicarelli Rodrigues - 202565037AB
  */
-package br.ufjf.rufood.contrato;
+package br.ufjf.rufood.exceptions;
 
 /**
- * Contrato de toda entidade que possui identificador único e pode ser guardada
- * em um {@link br.ufjf.rufood.persistencia.Repositorio}.
+ * Violação de uma regra de negócio (restaurante fechado, limite de pedidos, pedido já assumido etc.).
  */
-public interface Entidade {
-    int getId();
+public class RegraNegocioException extends RUFoodException {
+    private static final long serialVersionUID = 1L;
 
-    void setId(int id);
+    public RegraNegocioException(String mensagem) {
+        super(mensagem);
+    }
 }

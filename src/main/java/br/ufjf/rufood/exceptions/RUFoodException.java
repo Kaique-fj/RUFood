@@ -9,7 +9,7 @@
  *   Arthur Von-Held - 202565006AB
  *   Guilherme Chicarelli Rodrigues - 202565037AB
  */
-package br.ufjf.rufood.excecao;
+package br.ufjf.rufood.exceptions;
 
 /**
  * Exceção base (verificada) de todo o sistema RUFood. Todas as falhas previstas

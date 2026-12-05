@@ -9,7 +9,7 @@
  *   Arthur Von-Held - 202565006AB
  *   Guilherme Chicarelli Rodrigues - 202565037AB
  */
-package br.ufjf.rufood.contrato;
+package br.ufjf.rufood.interfaces;
 
 import java.math.BigDecimal;
 

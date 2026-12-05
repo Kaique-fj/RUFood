@@ -11,10 +11,11 @@
  */
 package br.ufjf.rufood.util;
 
-import br.ufjf.rufood.excecao.ValidacaoException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+
+import br.ufjf.rufood.exceptions.ValidacaoException;
 
 /**
  * Validações de dados de entrada. Cada método retorna o valor já normalizado

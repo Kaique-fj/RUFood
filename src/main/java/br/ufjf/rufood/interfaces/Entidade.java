@@ -9,15 +9,14 @@
  *   Arthur Von-Held - 202565006AB
  *   Guilherme Chicarelli Rodrigues - 202565037AB
  */
-package br.ufjf.rufood.excecao;
+package br.ufjf.rufood.interfaces;
 
 /**
- * Dado de entrada inválido (nome curto, CPF/CNPJ inválido, preço não positivo, campo vazio etc.).
+ * Contrato de toda entidade que possui identificador único e pode ser guardada
+ * em um {@link br.ufjf.rufood.persistencia.Repositorio}.
  */
-public class ValidacaoException extends RUFoodException {
-    private static final long serialVersionUID = 1L;
+public interface Entidade {
+    int getId();
 
-    public ValidacaoException(String mensagem) {
-        super(mensagem);
-    }
+    void setId(int id);
 }

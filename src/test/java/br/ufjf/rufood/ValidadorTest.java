@@ -14,7 +14,7 @@ package br.ufjf.rufood;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import br.ufjf.rufood.excecao.ValidacaoException;
+import br.ufjf.rufood.exceptions.ValidacaoException;
 import br.ufjf.rufood.util.Validador;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
