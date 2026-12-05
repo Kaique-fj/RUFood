@@ -1,4 +1,4 @@
-package br.ufjf.rufood.Persistencia;
+package br.ufjf.rufood.persistencia;
 
 public class ArmazenamentoArquivo {
     

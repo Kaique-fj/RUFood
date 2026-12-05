@@ -1,4 +1,4 @@
-package br.ufjf.rufood.Persistencia;
+package br.ufjf.rufood.persistencia;
 
 import br.ufjf.rufood.interfaces.Entidade;
 import java.io.Serializable;
