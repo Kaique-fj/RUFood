@@ -32,3 +32,21 @@ public final class ArmazenamentoArquivo {
             throw new PersistenciaException("Não foi possível gravar os dados em " + destino, e);
         }
     }
+
+     public static BancoDados carregar(Path origem) throws PersistenciaException {
+        try (ObjectInputStream in = new ObjectInputStream(Files.newInputStream(origem))) {
+            return (BancoDados) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new PersistenciaException("Não foi possível ler os dados de " + origem, e);
+        }
+    }
+
+    
+    public static void escreverTexto(Path destino, String conteudo) throws PersistenciaException {
+        try {
+            Files.write(destino, conteudo.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            throw new PersistenciaException("Não foi possível gravar o arquivo " + destino, e);
+        }
+    }
+}
