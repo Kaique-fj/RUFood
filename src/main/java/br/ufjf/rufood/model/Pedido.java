@@ -103,3 +103,51 @@ public Pedido(Cliente cliente, Restaurante restaurante, Orcamento orcamento, Str
         this.motoboyId = motoboy.getId();
         this.motoboyNome = motoboy.getNome();
     }
+
+    public void registrarAvaliacao(int notaRestaurante, int notaMotoboy, BigDecimal gorjeta) {
+        this.notaRestaurante = notaRestaurante;
+        this.notaMotoboy = notaMotoboy;
+        this.gorjeta = gorjeta;
+        this.avaliado = true;
+    }
+
+    public BigDecimal getTotal() {
+        return subtotal.subtract(desconto).add(frete);
+    }
+
+    public int getVolume() {
+        int v = 0;
+        for (ItemPedido i : itens) {
+            v += i.getQuantidade();
+        }
+        return v;
+    }
+
+    public String detalhes(boolean mostrarCodigo) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Pedido #").append(id).append(" — ").append(situacao).append('\n');
+        sb.append("Feito em: ").append(criadoEm.format(Texto.DATA_HORA)).append('\n');
+        sb.append("Cliente: ").append(clienteNome).append('\n');
+        sb.append("Restaurante: ").append(restauranteNome).append('\n');
+        sb.append("Motoboy: ").append(motoboyNome == null ? "(ainda sem entregador)" : motoboyNome).append("\n\n");
+        for (ItemPedido i : itens) {
+            sb.append(i.getQuantidade()).append("x ").append(i.getNome()).append(" — ")
+                    .append(Texto.moeda(i.getSubtotal())).append('\n');
+        }
+        sb.append("\nItens: ").append(Texto.moeda(subtotal));
+        sb.append("\nDesconto").append(codigoCupom == null ? "" : " (" + codigoCupom + ")")
+                .append(": -").append(Texto.moeda(desconto));
+        sb.append("\nFrete: ").append(Texto.moeda(frete));
+        sb.append("\nTOTAL: ").append(Texto.moeda(getTotal()));
+        sb.append("\n\nRetirada: ").append(enderecoRetirada);
+        sb.append("\nEntrega: ").append(enderecoEntrega);
+        sb.append("\nDistância: ").append(distanciaKm).append(" km — Volume: ").append(getVolume()).append(" item(ns)");
+        if (mostrarCodigo && situacao.isEmAndamento() && situacao != SituacaoPedido.AGUARDANDO_ACEITE) {
+            sb.append("\n\nCódigo de entrega (informe ao Motoboy): ").append(codigoEntrega);
+        }
+        if (avaliado) {
+            sb.append("\n\nAvaliação: restaurante ").append(notaRestaurante).append("★, motoboy ")
+                    .append(notaMotoboy).append("★, gorjeta ").append(Texto.moeda(gorjeta));
+        }
+        return sb.toString();
+    }
