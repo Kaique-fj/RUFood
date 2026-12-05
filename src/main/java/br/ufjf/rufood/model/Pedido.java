@@ -17,7 +17,6 @@ import java.util.List;
  * {@link #recusar()}, {@link #iniciarEntrega()} e {@link #concluir(String)}.
  */
 
-
 public class Pedido implements Entidade, Serializable {
     private static final long serialVersionUID = 1L;
     
@@ -44,4 +43,63 @@ public class Pedido implements Entidade, Serializable {
     private BigDecimal gorjeta = BigDecimal.ZERO;
     private int notaRestaurante;
     private int notaMotoboy;
-}
+
+
+public Pedido(Cliente cliente, Restaurante restaurante, Orcamento orcamento, String codigoEntrega) {
+        this.clienteId = cliente.getId();
+        this.clienteNome = cliente.getNome();
+        this.restauranteId = restaurante.getId();
+        this.restauranteNome = restaurante.getNome();
+        this.itens = new ArrayList<>(orcamento.getItens());
+        this.subtotal = orcamento.getSubtotal();
+        this.desconto = orcamento.getDesconto();
+        this.frete = orcamento.getFrete();
+        this.codigoCupom = orcamento.getCodigoCupom();
+        this.distanciaKm = orcamento.getDistanciaKm();
+        this.enderecoRetirada = restaurante.getEndereco();
+        this.enderecoEntrega = cliente.getEndereco();
+        this.codigoEntrega = codigoEntrega;
+        this.criadoEm = LocalDateTime.now();
+    }
+
+    private void mudarPara(SituacaoPedido destino) throws TransicaoInvalidaException {
+        if (!situacao.podeIrPara(destino)) {
+            throw new TransicaoInvalidaException("Mudança inválida: o pedido está \"" + situacao
+                    + "\" e não pode ir para \"" + destino + "\".");
+        }
+        situacao = destino;
+    }
+
+    public void aceitar() throws TransicaoInvalidaException {
+        mudarPara(SituacaoPedido.EM_PREPARO);
+    }
+
+    public void recusar() throws TransicaoInvalidaException {
+        mudarPara(SituacaoPedido.RECUSADO);
+    }
+
+    /** O Motoboy retirou o pedido no restaurante. Exige entregador definido. */
+    public void iniciarEntrega() throws TransicaoInvalidaException {
+        if (motoboyId == null) {
+            throw new TransicaoInvalidaException("O pedido ainda não tem Motoboy.");
+        }
+        mudarPara(SituacaoPedido.EM_ENTREGA);
+    }
+
+    /** Encerra a entrega se o código informado for o do pedido. */
+    public void concluir(String codigoInformado) throws TransicaoInvalidaException, CodigoEntregaInvalidoException {
+        if (!situacao.podeIrPara(SituacaoPedido.ENTREGUE)) {
+            throw new TransicaoInvalidaException("Só é possível encerrar a entrega de um pedido \"Em entrega\""
+                    + " (situação atual: \"" + situacao + "\").");
+        }
+        if (codigoInformado == null || !codigoEntrega.equals(codigoInformado.trim())) {
+            throw new CodigoEntregaInvalidoException("Código de entrega incorreto. A entrega não foi encerrada.");
+        }
+        situacao = SituacaoPedido.ENTREGUE;
+        entregueEm = LocalDateTime.now();
+    }
+
+    public void atribuirMotoboy(Motoboy motoboy) {
+        this.motoboyId = motoboy.getId();
+        this.motoboyNome = motoboy.getNome();
+    }
