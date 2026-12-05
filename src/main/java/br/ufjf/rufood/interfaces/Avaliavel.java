@@ -1,4 +1,4 @@
-package br.ufjf.rufood.exceptions;
+package br.ufjf.rufood.interfaces;
 
 import java.util.*;
 

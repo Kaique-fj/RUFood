@@ -3,8 +3,8 @@ package br.ufjf.rufood.model;
 import java.math.BigDecimal;
 import java.util.*;
 
-import br.ufjf.rufood.exceptions.Avaliavel;
 import br.ufjf.rufood.exceptions.ValidacaoException;
+import br.ufjf.rufood.interfaces.Avaliavel;
 import br.ufjf.rufood.util.Validador;
 
 /** Usuário que realiza as entregas. Define disponibilidade, frete mínimo e volume máximo aceitos. */
