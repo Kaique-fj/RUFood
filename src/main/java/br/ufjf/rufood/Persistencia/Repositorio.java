@@ -9,9 +9,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-@link Map // Coleção //
-@link Entidade 
-@param <T> // Tipo de entidade guardada //
+/**
+ * Repositório genérico em memória (coleção {@link Map}) para qualquer {@link Entidade}.
+ * @param <T> tipo da entidade guardada
+ */
  
 public class Repositorio<T extends Entidade> implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -28,3 +29,25 @@ public class Repositorio<T extends Entidade> implements Serializable {
         return entidade;
     }
 
+public void remover(int id) {
+        dados.remove(id);
+    }
+
+    public Optional<T> buscar(int id) {
+        return Optional.ofNullable(dados.get(id));
+    }
+
+    public List<T> listar() {
+        return new ArrayList<>(dados.values());
+    }
+
+    public List<T> filtrar(Predicate<T> criterio) {
+        List<T> resultado = new ArrayList<>();
+        for (T t : dados.values()) {
+            if (criterio.test(t)) {
+                resultado.add(t);
+            }
+        }
+        return resultado;
+    }
+}
