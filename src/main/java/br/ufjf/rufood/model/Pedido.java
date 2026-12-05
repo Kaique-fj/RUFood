@@ -151,3 +151,90 @@ public Pedido(Cliente cliente, Restaurante restaurante, Orcamento orcamento, Str
         }
         return sb.toString();
     }
+
+    @Override
+    public int getId() {
+        return id;
+    }
+
+    @Override
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getClienteId() {
+        return clienteId;
+    }
+
+    public String getClienteNome() {
+        return clienteNome;
+    }
+
+    public int getRestauranteId() {
+        return restauranteId;
+    }
+
+    public String getRestauranteNome() {
+        return restauranteNome;
+    }
+
+    public Integer getMotoboyId() {
+        return motoboyId;
+    }
+
+    public String getMotoboyNome() {
+        return motoboyNome;
+    }
+
+    public List<ItemPedido> getItens() {
+        return Collections.unmodifiableList(itens);
+    }
+
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+
+    public BigDecimal getDesconto() {
+        return desconto;
+    }
+
+    public BigDecimal getFrete() {
+        return frete;
+    }
+
+    public int getDistanciaKm() {
+        return distanciaKm;
+    }
+
+    public Endereco getEnderecoRetirada() {
+        return enderecoRetirada;
+    }
+
+    public Endereco getEnderecoEntrega() {
+        return enderecoEntrega;
+    }
+
+    public String getCodigoEntrega() {
+        return codigoEntrega;
+    }
+
+    public LocalDateTime getCriadoEm() {
+        return criadoEm;
+    }
+
+    public LocalDateTime getEntregueEm() {
+        return entregueEm;
+    }
+
+    public SituacaoPedido getSituacao() {
+        return situacao;
+    }
+
+    public boolean isAvaliado() {
+        return avaliado;
+    }
+
+    public BigDecimal getGorjeta() {
+        return gorjeta;
+    }
+}
