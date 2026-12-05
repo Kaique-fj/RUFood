@@ -10,6 +10,7 @@ import java.util.TreeMap;
 
 import br.ufjf.rufood.exceptions.RegraNegocioException;
 import br.ufjf.rufood.exceptions.ValidacaoException;
+import br.ufjf.rufood.interfaces.Avaliavel;
 import br.ufjf.rufood.util.Validador;
 
 public class Restaurante extends Usuario implements Avaliavel {
