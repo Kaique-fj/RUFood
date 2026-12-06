@@ -5,7 +5,7 @@ import br.ufjf.rufood.model.Endereco;
 import br.ufjf.rufood.model.Motoboy;
 import br.ufjf.rufood.model.Restaurante;
 import br.ufjf.rufood.model.Usuario;
-import br.ufjf.rufood.servico.RUFoodService;
+import br.ufjf.rufood.service.RUFoodService;
 import br.ufjf.rufood.util.Validador;
 import java.awt.Component;
 import javax.swing.JComboBox;

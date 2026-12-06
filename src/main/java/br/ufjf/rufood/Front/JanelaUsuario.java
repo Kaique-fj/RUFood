@@ -1,7 +1,7 @@
 package br.ufjf.rufood.Front;
 
 import br.ufjf.rufood.model.Usuario;
-import br.ufjf.rufood.servico.RUFoodService;
+import br.ufjf.rufood.service.RUFoodService;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;

@@ -4,7 +4,7 @@ import br.ufjf.rufood.model.Cliente;
 import br.ufjf.rufood.model.Motoboy;
 import br.ufjf.rufood.model.Restaurante;
 import br.ufjf.rufood.model.Usuario;
-import br.ufjf.rufood.servico.RUFoodService;
+import br.ufjf.rufood.service.RUFoodService;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import javax.swing.BorderFactory;

@@ -3,7 +3,7 @@ package br.ufjf.rufood.Front;
 import br.ufjf.rufood.model.Cliente;
 import br.ufjf.rufood.model.Pedido;
 import br.ufjf.rufood.model.Restaurante;
-import br.ufjf.rufood.servico.RUFoodService;
+import br.ufjf.rufood.service.RUFoodService;
 import br.ufjf.rufood.util.Texto;
 import br.ufjf.rufood.util.Validador;
 import java.awt.BorderLayout;

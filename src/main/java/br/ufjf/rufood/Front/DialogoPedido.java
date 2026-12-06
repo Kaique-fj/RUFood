@@ -6,7 +6,7 @@ import br.ufjf.rufood.model.ItemCardapio;
 import br.ufjf.rufood.model.Orcamento;
 import br.ufjf.rufood.model.Pedido;
 import br.ufjf.rufood.model.Restaurante;
-import br.ufjf.rufood.servico.RUFoodService;
+import br.ufjf.rufood.service.RUFoodService;
 import br.ufjf.rufood.util.Texto;
 import java.awt.BorderLayout;
 import java.awt.Color;
