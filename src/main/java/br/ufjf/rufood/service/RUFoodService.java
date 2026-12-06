@@ -2,14 +2,15 @@
  * RUFood - Trabalho Prático de Orientação a Objetos (DCC/UFJF)
  *
  * Autores (nome - matrícula):
- *   Rodrigo Mendonça Rizzo - 202665078A
+ *   Arthur Von-Held - 202565006AB
+ *   Gabriel Paixão Troccoli - 202565143AB
+ *   Guilherme Chicarelli Rodrigues - 202565037AB
  *   Ian Dolabela Mendonça - 202665237A
  *   Kaique Silveira da Silva - 202665043A
- *   Gabriel Paixão Troccoli - 202565143AB
- *   Arthur Von-Held - 202565006AB
- *   Guilherme Chicarelli Rodrigues - 202565037AB
+ *   Rodrigo Mendonça Rizzo - 202665078A
  */
-package br.ufjf.rufood.servico;
+
+package br.ufjf.rufood.service;
 
 import br.ufjf.rufood.interfaces.CalculadoraFrete;
 import br.ufjf.rufood.exceptions.AutenticacaoException;
