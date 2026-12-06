@@ -40,4 +40,96 @@ public class JanelaCliente extends JanelaUsuario {
         super(servico, cliente);
         this.cliente = cliente;
     }
+
+    @Override
+    protected String titulo() {
+        return "Cliente: " + cliente.getNome() + " — saldo " + Texto.moeda(cliente.getSaldo());
+    }
+
+    @Override
+    protected void montarAbas() {
+        painelPedidos = new PainelPedidos(servico, cliente, "Restaurante", Pedido::getRestauranteNome,
+                this::atualizarTudo);
+        painelPedidos.adicionarAcao("Avaliar / gorjeta", this::avaliar);
+        abas.addTab("Meus pedidos", painelPedidos);
+        abas.addTab("Restaurantes", criarAbaRestaurantes());
+        abas.addTab("Carteira", criarAbaCarteira());
+    }
+
+    private JPanel criarAbaRestaurantes() {
+        JButton buscar = new JButton("Buscar");
+        JButton pedir = new JButton("Ver cardápio e fazer pedido");
+        buscar.addActionListener(e -> carregarRestaurantes());
+        busca.addActionListener(e -> carregarRestaurantes());
+        pedir.addActionListener(e -> {
+            int linha = tabelaRestaurantes.getSelectedRow();
+            if (linha < 0) {
+                Ui.erro(this, "Selecione um restaurante.");
+                return;
+            }
+            new DialogoPedido(this, servico, cliente, restaurantes.get(linha), this::atualizarTudo).setVisible(true);
+        });
+        JPanel topo = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        topo.add(new JLabel("Nome ou tipo de comida:"));
+        topo.add(busca);
+        topo.add(buscar);
+        JPanel p = new JPanel(new BorderLayout());
+        p.add(topo, BorderLayout.NORTH);
+        p.add(new JScrollPane(tabelaRestaurantes), BorderLayout.CENTER);
+        p.add(Ui.botoes(pedir), BorderLayout.SOUTH);
+        return p;
+    }
+
+    private JPanel criarAbaCarteira() {
+        saldo.setFont(saldo.getFont().deriveFont(Font.BOLD, 22f));
+        JButton adicionar = new JButton("Adicionar crédito");
+        adicionar.addActionListener(e -> {
+            if (Ui.tentar(this, () -> servico.adicionarCredito(cliente,
+                    Validador.lerDecimal("Valor", valorCredito.getText())))) {
+                valorCredito.setText("");
+                Ui.info(this, "Crédito adicionado (recarga simulada).");
+                atualizarTudo();
+            }
+        });
+        JPanel linha = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        linha.add(new JLabel("Valor a adicionar (R$):"));
+        linha.add(valorCredito);
+        linha.add(adicionar);
+        JPanel p = new JPanel(new BorderLayout());
+        p.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        p.add(saldo, BorderLayout.NORTH);
+        p.add(linha, BorderLayout.CENTER);
+        return p;
+    }
+
+    private void carregarRestaurantes() {
+        restaurantes.clear();
+        restaurantes.addAll(servico.buscarRestaurantes(busca.getText()));
+        modeloRestaurantes.setRowCount(0);
+        for (Restaurante r : restaurantes) {
+            modeloRestaurantes.addRow(new Object[] {r.getNome(), r.getTipoComida(), r.getMediaFormatada(),
+                    r.getHorario(), servico.situacaoOperacional(r)});
+        }
+    }
+
+    private void avaliar(Pedido pedido) {
+        JSpinner notaRestaurante = new JSpinner(new SpinnerNumberModel(5, 1, 5, 1));
+        JSpinner notaMotoboy = new JSpinner(new SpinnerNumberModel(5, 1, 5, 1));
+        JTextField gorjeta = new JTextField("0,00");
+        JPanel form = Ui.formulario(
+                new String[] {"Restaurante (1 a 5 ★)", "Motoboy (1 a 5 ★)", "Gorjeta ao Motoboy (R$, opcional)"},
+                new javax.swing.JComponent[] {notaRestaurante, notaMotoboy, gorjeta});
+        if (Ui.dialogoFormulario(this, "Avaliar pedido #" + pedido.getId(), form, () -> servico.avaliarPedido(
+                cliente, pedido, (Integer) notaRestaurante.getValue(), (Integer) notaMotoboy.getValue(),
+                Validador.lerDecimal("Gorjeta", gorjeta.getText())))) {
+            Ui.info(this, "Obrigado pela avaliação!");
+        }
+    }
+
+    @Override
+    protected void atualizar() {
+        painelPedidos.atualizar();
+        carregarRestaurantes();
+        saldo.setText("Saldo: " + Texto.moeda(cliente.getSaldo()));
+    }
 }
