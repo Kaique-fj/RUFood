@@ -22,6 +22,7 @@ import java.nio.file.Paths;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+
 public final class Main {
     private Main() {
     }
