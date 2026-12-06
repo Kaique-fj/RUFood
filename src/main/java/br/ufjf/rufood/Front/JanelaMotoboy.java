@@ -72,4 +72,103 @@ public class JanelaMotoboy extends JanelaUsuario {
             Ui.info(this, "Entrega encerrada com sucesso!");
         }
     }
+
+    // ---------------- entregas disponíveis ----------------
+
+    private JPanel criarAbaDisponiveis() {
+        JButton assumir = new JButton("Assumir entrega");
+        JButton atualizar = new JButton("Atualizar");
+        assumir.addActionListener(e -> {
+            int linha = tabelaDisponiveis.getSelectedRow();
+            if (linha < 0) {
+                Ui.erro(this, "Selecione uma entrega.");
+                return;
+            }
+            Pedido p = disponiveis.get(linha);
+            if (Ui.tentar(this, () -> servico.assumirPedido(motoboy, p))) {
+                Ui.info(this, "Entrega #" + p.getId() + " assumida. Retire o pedido no restaurante.");
+            }
+            atualizarTudo();
+        });
+        atualizar.addActionListener(e -> atualizarTudo());
+        JPanel p = new JPanel(new BorderLayout());
+        p.add(new JScrollPane(tabelaDisponiveis), BorderLayout.CENTER);
+        p.add(Ui.botoes(assumir, atualizar), BorderLayout.SOUTH);
+        return p;
+    }
+
+    // ---------------- preferências ----------------
+
+    private JPanel criarAbaPreferencias() {
+        JButton salvar = new JButton("Salvar preferências");
+        salvar.addActionListener(e -> {
+            if (Ui.tentar(this, () -> {
+                motoboy.configurar(disponivel.isSelected(), Validador.lerDecimal("Frete mínimo", freteMinimo.getText()),
+                        Validador.lerInteiro("Volume máximo", volumeMaximo.getText()));
+                servico.persistir();
+            })) {
+                Ui.info(this, "Preferências salvas.");
+                atualizarTudo();
+            }
+        });
+        JPanel form = Ui.formulario(new String[] {"", "Frete mínimo aceito (R$)", "Volume máximo (itens)"},
+                new JComponent[] {disponivel, freteMinimo, volumeMaximo});
+        JPanel p = new JPanel(new BorderLayout());
+        p.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        p.add(form, BorderLayout.NORTH);
+        p.add(Ui.botoes(salvar), BorderLayout.CENTER);
+        return p;
+    }
+
+    // ---------------- extrato ----------------
+
+    private JPanel criarAbaExtrato() {
+        ganhoDiario.setEditable(false);
+        JButton exportar = new JButton("Exportar extrato (.txt)");
+        exportar.addActionListener(e -> {
+            JFileChooser escolha = new JFileChooser();
+            escolha.setSelectedFile(new File("extrato_" + motoboy.getNome().replace(' ', '_') + ".txt"));
+            if (escolha.showSaveDialog(this) == JFileChooser.APPROVE_OPTION
+                    && Ui.tentar(this, () -> servico.exportarExtrato(motoboy, escolha.getSelectedFile().toPath()))) {
+                Ui.info(this, "Extrato salvo em " + escolha.getSelectedFile().getAbsolutePath());
+            }
+        });
+        JPanel p = new JPanel(new BorderLayout());
+        p.add(new JScrollPane(tabelaExtrato), BorderLayout.CENTER);
+        JPanel sul = new JPanel(new BorderLayout());
+        sul.add(new JScrollPane(ganhoDiario), BorderLayout.CENTER);
+        sul.add(Ui.botoes(exportar), BorderLayout.SOUTH);
+        p.add(sul, BorderLayout.SOUTH);
+        return p;
+    }
+
+    // ---------------- atualização ----------------
+
+    @Override
+    protected void atualizar() {
+        painelPedidos.atualizar();
+
+        disponiveis.clear();
+        disponiveis.addAll(servico.pedidosDisponiveis(motoboy));
+        modeloDisponiveis.setRowCount(0);
+        for (Pedido p : disponiveis) {
+            modeloDisponiveis.addRow(new Object[] {p.getId(),
+                    p.getRestauranteNome() + " — " + p.getEnderecoRetirada(), p.getEnderecoEntrega(),
+                    p.getDistanciaKm() + " km", Texto.moeda(p.getFrete()), p.getVolume()});
+        }
+
+        disponivel.setSelected(motoboy.isDisponivel());
+        freteMinimo.setText(motoboy.getFreteMinimo().toPlainString().replace('.', ','));
+        volumeMaximo.setText(String.valueOf(motoboy.getVolumeMaximo()));
+
+        modeloExtrato.setRowCount(0);
+        for (Pedido p : servico.extrato(motoboy)) {
+            modeloExtrato.addRow(new Object[] {"#" + p.getId(), p.getEntregueEm().format(Texto.DATA_HORA),
+                    Texto.moeda(p.getFrete()), Texto.moeda(p.getGorjeta()), Texto.moeda(p.getFrete().add(p.getGorjeta()))});
+        }
+        StringBuilder sb = new StringBuilder("GANHO POR DIA (frete + gorjeta)\n");
+        servico.ganhoPorDia(motoboy).forEach((dia, valor) ->
+                sb.append(dia.format(Texto.DATA)).append(": ").append(Texto.moeda(valor)).append('\n'));
+        ganhoDiario.setText(sb.toString());
+    }
 }
