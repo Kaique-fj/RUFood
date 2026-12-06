@@ -9,10 +9,6 @@
  *   Kaique Silveira da Silva - 202665043A
  *   Rodrigo Mendonça Rizzo - 202665078A
  */
-<<<<<<< HEAD
-=======
-
->>>>>>> b352b8162c64ef56a76d7a27ffabdbfefbcdb209
 package br.ufjf.rufood.service;
 
 import br.ufjf.rufood.exceptions.RUFoodException;
