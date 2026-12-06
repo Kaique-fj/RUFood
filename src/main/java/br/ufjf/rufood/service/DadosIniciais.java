@@ -9,7 +9,7 @@
  *   Arthur Von-Held - 202565006AB
  *   Guilherme Chicarelli Rodrigues - 202565037AB
  */
-package br.ufjf.rufood.servico;
+package br.ufjf.rufood.service;
 
 import br.ufjf.rufood.exceptions.RUFoodException;
 import br.ufjf.rufood.model.Cliente;
