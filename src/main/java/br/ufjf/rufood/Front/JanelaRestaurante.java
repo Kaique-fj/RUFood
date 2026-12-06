@@ -142,4 +142,87 @@ public class JanelaRestaurante extends JanelaUsuario {
         }
     }
 
+     // ---------------- funcionamento ----------------
+
+    private JPanel criarAbaFuncionamento() {
+        JButton salvar = new JButton("Salvar configurações");
+        salvar.addActionListener(e -> {
+            if (Ui.tentar(this, () -> {
+                restaurante.configurar(tipoComida.getText(), horario.getText(),
+                        Validador.lerInteiro("Limite de pedidos", limite.getText()));
+                restaurante.setAberto(aberto.isSelected());
+                servico.persistir();
+            })) {
+                Ui.info(this, "Configurações salvas.");
+                atualizarTudo();
+            }
+        });
+        JPanel form = Ui.formulario(
+                new String[] {"Tipo de comida", "Horário (informativo)", "Limite de pedidos em andamento", "",
+                    "Pedidos em andamento"},
+                new JComponent[] {tipoComida, horario, limite, aberto, andamento});
+        JPanel p = new JPanel(new BorderLayout());
+        p.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        p.add(form, BorderLayout.NORTH);
+        p.add(Ui.botoes(salvar), BorderLayout.CENTER);
+        return p;
+    }
+
+    // ---------------- cupons ----------------
+
+    private JPanel criarAbaCupons() {
+        JButton novo = new JButton("Novo cupom");
+        novo.addActionListener(e -> formularioCupom());
+        JPanel p = new JPanel(new BorderLayout());
+        p.add(new JScrollPane(tabelaCupons), BorderLayout.CENTER);
+        p.add(Ui.botoes(novo), BorderLayout.SOUTH);
+        return p;
+    }
+
+    private void formularioCupom() {
+        JTextField codigo = new JTextField(16);
+        JComboBox<String> tipo = new JComboBox<>(new String[] {"Percentual (%)", "Valor fixo (R$)"});
+        JTextField valor = new JTextField();
+        JTextField validade = new JTextField(java.time.LocalDate.now().plusMonths(1).format(Texto.DATA));
+        JPanel form = Ui.formulario(new String[] {"Código", "Tipo de desconto", "Valor", "Validade (dd/mm/aaaa)"},
+                new JComponent[] {codigo, tipo, valor, validade});
+        boolean ok = Ui.dialogoFormulario(this, "Novo cupom", form, () -> {
+            java.math.BigDecimal v = Validador.lerDecimal("Valor", valor.getText());
+            java.time.LocalDate data = Validador.lerData("Validade", validade.getText());
+            Cupom cupom = tipo.getSelectedIndex() == 0
+                    ? new CupomPercentual(codigo.getText(), v, data)
+                    : new CupomFixo(codigo.getText(), v, data);
+            restaurante.adicionarCupom(cupom);
+            servico.persistir();
+        });
+        if (ok) {
+            atualizarTudo();
+        }
+    }
+
+    // ---------------- atualização ----------------
+
+    @Override
+    protected void atualizar() {
+        painelPedidos.atualizar();
+
+        itens.clear();
+        modeloCardapio.setRowCount(0);
+        for (ItemCardapio i : restaurante.getCardapio()) {
+            itens.add(i);
+            modeloCardapio.addRow(new Object[] {i.getSecao(), i.getNome(), i.getDescricao(),
+                    Texto.moeda(i.getPreco()), i.isPratoDoDia() ? "Sim" : "", i.isDisponivel() ? "Sim" : "Não"});
+        }
+
+        modeloCupons.setRowCount(0);
+        for (Cupom c : restaurante.getCupons()) {
+            modeloCupons.addRow(new Object[] {c.getCodigo(), c.getDescricao(), c.getValidade().format(Texto.DATA)});
+        }
+
+        tipoComida.setText(restaurante.getTipoComida());
+        horario.setText(restaurante.getHorario());
+        limite.setText(String.valueOf(restaurante.getLimitePedidos()));
+        aberto.setSelected(restaurante.isAberto());
+        andamento.setText(servico.contarEmAndamento(restaurante) + " de " + restaurante.getLimitePedidos());
+    }
 }
