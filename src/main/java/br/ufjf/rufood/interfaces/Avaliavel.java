@@ -12,8 +12,7 @@
 
 package br.ufjf.rufood.interfaces;
 
-import java.util.*;
-
+import java.util.List;
 import br.ufjf.rufood.model.Avaliacao;
 
 /**
