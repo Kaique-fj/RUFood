@@ -19,20 +19,20 @@ import br.ufjf.rufood.exceptions.RegraNegocioException;
 import br.ufjf.rufood.exceptions.SaldoInsuficienteException;
 import br.ufjf.rufood.exceptions.TransicaoInvalidaException;
 import br.ufjf.rufood.exceptions.ValidacaoException;
-import br.ufjf.rufood.modelo.Avaliacao;
-import br.ufjf.rufood.modelo.Cliente;
-import br.ufjf.rufood.modelo.Cupom;
-import br.ufjf.rufood.modelo.FreteSimples;
-import br.ufjf.rufood.modelo.ItemCardapio;
-import br.ufjf.rufood.modelo.ItemPedido;
-import br.ufjf.rufood.modelo.Motoboy;
-import br.ufjf.rufood.modelo.Orcamento;
-import br.ufjf.rufood.modelo.Pedido;
-import br.ufjf.rufood.modelo.Restaurante;
-import br.ufjf.rufood.modelo.SituacaoPedido;
-import br.ufjf.rufood.modelo.Usuario;
-import br.ufjf.rufood.persistencia.ArmazenamentoArquivo;
-import br.ufjf.rufood.persistencia.BancoDados;
+import br.ufjf.rufood.model.Avaliacao;
+import br.ufjf.rufood.model.Cliente;
+import br.ufjf.rufood.model.Cupom;
+import br.ufjf.rufood.model.FreteSimples;
+import br.ufjf.rufood.model.ItemCardapio;
+import br.ufjf.rufood.model.ItemPedido;
+import br.ufjf.rufood.model.Motoboy;
+import br.ufjf.rufood.model.Orcamento;
+import br.ufjf.rufood.model.Pedido;
+import br.ufjf.rufood.model.Restaurante;
+import br.ufjf.rufood.model.SituacaoPedido;
+import br.ufjf.rufood.model.Usuario;
+import br.ufjf.rufood.persistence.ArmazenamentoArquivo;
+import br.ufjf.rufood.persistence.BancoDados;
 import br.ufjf.rufood.util.Texto;
 import br.ufjf.rufood.util.Validador;
 import java.math.BigDecimal;
@@ -100,7 +100,7 @@ public class RUFoodService {
      * verificada antes de alterar o objeto, então um erro não deixa a conta pela metade.
      */
     public void editarConta(Usuario usuario, String nome, String email, String senha, String documento,
-                            br.ufjf.rufood.modelo.Endereco endereco)
+                            br.ufjf.rufood.model.Endereco endereco)
             throws ValidacaoException, RegraNegocioException, PersistenciaException {
         verificarUnicidade(usuario.getClass(), Validador.email(email),
                 Validador.obrigatorio(usuario.getRotuloDocumento(), documento).replaceAll("\\D", ""), usuario);
@@ -273,7 +273,7 @@ public class RUFoodService {
         persistir();
     }
 
-    private void adicionar(br.ufjf.rufood.contrato.Avaliavel alvo, Pedido pedido, int nota) {
+    private void adicionar(br.ufjf.rufood.interfaces.Avaliavel alvo, Pedido pedido, int nota) {
         try {
             alvo.adicionarAvaliacao(new Avaliacao(pedido.getId(), nota));
         } catch (ValidacaoException e) {
