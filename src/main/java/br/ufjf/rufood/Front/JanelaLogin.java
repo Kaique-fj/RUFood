@@ -52,5 +52,32 @@ public class JanelaLogin extends JFrame {
         pack();
         setLocationRelativeTo(null);
     }
-    
+
+    private void entrar() {
+        Usuario[] usuario = new Usuario[1];
+        if (Ui.tentar(this, () -> usuario[0] = servico.autenticar(email.getText(), new String(senha.getPassword())))) {
+            abrirJanela(usuario[0]);
+        }
+    }
+
+    private void criarConta() {
+        Usuario novo = FormularioConta.abrir(this, servico, null);
+        if (novo != null) {
+            Ui.info(this, "Conta criada com sucesso! Você já está conectado.");
+            abrirJanela(novo);
+        }
+    }
+
+    private void abrirJanela(Usuario usuario) {
+        JanelaUsuario janela;
+        if (usuario instanceof Cliente) {
+            janela = new JanelaCliente(servico, (Cliente) usuario);
+        } else if (usuario instanceof Restaurante) {
+            janela = new JanelaRestaurante(servico, (Restaurante) usuario);
+        } else {
+            janela = new JanelaMotoboy(servico, (Motoboy) usuario);
+        }
+        dispose();
+        janela.iniciar();
+    }
 }
