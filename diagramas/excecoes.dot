@@ -1,0 +1,15 @@
+// Hierarquia de excecoes da branch origin (codigo de 06/12/2026).
+digraph exc {
+  rankdir=BT; fontname="Helvetica"; labelloc=t;
+  label="Hierarquia de excecoes";
+  node [shape=box, fontname="Helvetica", fontsize=10, style=filled, fillcolor=white];
+  Exception [fillcolor="#f1f3f4"]; RUFoodException [fillcolor="#fff4d6"];
+  RUFoodException -> Exception [arrowhead=empty];
+  ValidacaoException -> RUFoodException [arrowhead=empty];
+  RegraNegocioException -> RUFoodException [arrowhead=empty];
+  TransicaoInvalidaException -> RUFoodException [arrowhead=empty];
+  CodigoEntregaInvalidoException -> RUFoodException [arrowhead=empty];
+  SaldoInsuficienteException -> RUFoodException [arrowhead=empty];
+  AutenticacaoException -> RUFoodException [arrowhead=empty];
+  PersistenciaException -> RUFoodException [arrowhead=empty];
+}

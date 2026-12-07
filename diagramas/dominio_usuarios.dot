@@ -1,0 +1,39 @@
+// RASCUNHO baseado na branch origin (br.ufjf.rufood). Ajustar apos o congelamento do codigo.
+digraph usuarios {
+  rankdir=BT; fontname="Helvetica"; labelloc=t;
+  label="Dominio: usuarios, cardapio, cupons e avaliacoes";
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor=white];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Entidade [label="{\<\<interface\>\>\nEntidade|+ getId() : int\l+ setId(id : int)\l}", fillcolor="#e8f0fe"];
+  Avaliavel [label="{\<\<interface\>\>\nAvaliavel|+ getAvaliacoes() : List\<Avaliacao\>\l+ adicionarAvaliacao(a)\l+ getMedia() \<\<default\>\>\l+ getMediaFormatada() \<\<default\>\>\l}", fillcolor="#e8f0fe"];
+  Desconto [label="{\<\<interface\>\>\nDesconto|+ calcularDesconto(subtotal) : BigDecimal\l+ getDescricao() : String\l}", fillcolor="#e8f0fe"];
+
+  Usuario [label="{\<\<abstract\>\>\nUsuario|- id : int\l- nome, email, documento : String\l- sal, hashSenha : byte[]\l- endereco : Endereco\l|+ editar(...) \{final\}\l+ autentica(email, senha) : boolean\l+ getNomeExibicao() : String\l# validarDocumento(doc) \{abstract\}\l+ getPerfil() \{abstract\}\l+ getRotuloDocumento() \{abstract\}\l+ participaDe(p : Pedido) \{abstract\}\l+ aguardaAcao(p : Pedido) \{abstract\}\l}", fillcolor="#fff4d6"];
+  Cliente [label="{Cliente|- saldo : BigDecimal\l|+ creditar(v) / debitar(v) / estornar(v)\l}"];
+  Restaurante [label="{Restaurante|- tipoComida, horario : String\l- aberto : boolean\l- limitePedidos : int\l- cardapio : List\<ItemCardapio\>\l- cupons : List\<Cupom\>\l- avaliacoes : List\<Avaliacao\>\l|+ configurar(...) / setAberto(b)\l+ adicionarItem(...) / removerItem(i)\l+ getCardapioPorSecao()\l+ adicionarCupom(c) / buscarCupom(cod)\l}"];
+  Motoboy [label="{Motoboy|- disponivel : boolean\l- freteMinimo : BigDecimal\l- volumeMaximo : int\l- avaliacoes : List\<Avaliacao\>\l|+ configurar(...)\l+ aceita(p : Pedido) : boolean\l}"];
+  Endereco [label="{Endereco \<\<imutavel\>\>|- logradouro : String\l- x, y : int\l|+ distanciaPara(outro) : int\l}"];
+  ItemCardapio [label="{ItemCardapio|- id : int\l- nome, descricao, secao : String\l- preco : BigDecimal\l- pratoDoDia, disponivel : boolean\l|+ editar(...)\l}"];
+  Avaliacao [label="{Avaliacao|- pedidoId : int\l- nota : int (1..5)\l- data : LocalDateTime\l}"];
+  Cupom [label="{\<\<abstract\>\>\nCupom|- codigo : String\l- validade : LocalDate\l|+ estaValido(hoje) : boolean\l+ calcularDesconto(subtotal) \{abstract\}\l+ getDescricao() \{abstract\}\l}", fillcolor="#fff4d6"];
+  CupomFixo [label="{CupomFixo|- valor : BigDecimal\l}"];
+  CupomPercentual [label="{CupomPercentual|- percentual : BigDecimal\l}"];
+
+  Cliente -> Usuario [arrowhead=empty];
+  Restaurante -> Usuario [arrowhead=empty];
+  Motoboy -> Usuario [arrowhead=empty];
+  CupomFixo -> Cupom [arrowhead=empty];
+  CupomPercentual -> Cupom [arrowhead=empty];
+
+  Usuario -> Entidade [arrowhead=empty, style=dashed];
+  Restaurante -> Avaliavel [arrowhead=empty, style=dashed];
+  Motoboy -> Avaliavel [arrowhead=empty, style=dashed];
+  Cupom -> Desconto [arrowhead=empty, style=dashed];
+
+  Restaurante -> ItemCardapio [dir=back, arrowtail=diamond, arrowhead=none, label="cardapio 0..*"];
+  Restaurante -> Cupom [dir=back, arrowtail=diamond, arrowhead=none, label="cupons 0..*"];
+  Restaurante -> Avaliacao [dir=back, arrowtail=diamond, arrowhead=none, label="0..*"];
+  Motoboy -> Avaliacao [dir=back, arrowtail=diamond, arrowhead=none, label="0..*"];
+  Usuario -> Endereco [arrowhead=vee, label="1"];
+}

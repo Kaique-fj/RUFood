@@ -1,0 +1,12 @@
+// Transicoes validas de SituacaoPedido (conferir com model/SituacaoPedido.java).
+digraph sit {
+  rankdir=LR; fontname="Helvetica"; labelloc=t;
+  label="Situacoes do pedido e transicoes validas";
+  node [shape=box, style="rounded,filled", fillcolor="#e6f4ea", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  A [label="Aguardando aceite"]; P [label="Em preparo"]; E [label="Em entrega"]; D [label="Entregue", fillcolor="#c8e6c9"]; R [label="Recusado", fillcolor="#fde0dc"];
+  A -> P [label="restaurante aceita"];
+  P -> E [label="motoboy retira"];
+  E -> D [label="codigo de entrega correto"];
+  A -> R [label="restaurante recusa\n(valor devolvido)"];
+}
